@@ -26,7 +26,7 @@ function createMockEnv(slidesCount = 3) {
     querySelector(selector) {
        if (selector === '.slides-track') {
          return {
-           querySelectorAll: () => Array(slidesCount).fill({ id: 'slide' }),
+           querySelectorAll: () => Array(slidesCount).fill(null).map(() => ({ id: 'slide', dataset: {} })),
            style: {}
          }
        }
