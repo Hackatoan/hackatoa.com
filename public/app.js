@@ -8,6 +8,11 @@ const slides = slidesTrack
     ? Array.from(slidesTrack.querySelectorAll('.slide:not([data-hidden="true"])'))
     : [];
 
+// Cache slide indices as data attributes to avoid O(n) indexOf() lookups on every click
+slides.forEach((slide, i) => {
+    slide.dataset.slideIndex = i.toString();
+});
+
 let currentSlideIndex = 0;
 let isSliding = false;
 const SLIDE_DURATION_MS = 550;
@@ -747,7 +752,7 @@ window.addEventListener('DOMContentLoaded', () => {
         slidesTrack.addEventListener('click', (e) => {
             const slide = e.target.closest('.slide');
             if (!slide) return;
-            const index = slides.indexOf(slide);
+            const index = parseInt(slide.dataset.slideIndex, 10);
             if (index > -1 && !isSliding) goToSlide(index);
         });
     }

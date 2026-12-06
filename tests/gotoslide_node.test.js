@@ -27,9 +27,9 @@ function createMockEnv() {
          return {
            style: {},
            querySelectorAll: () => [
-             { classList: { add: () => {} } },
-             { classList: { add: () => {} } },
-             { classList: { add: () => {} } }
+             { classList: { add: () => {} }, dataset: {} },
+             { classList: { add: () => {} }, dataset: {} },
+             { classList: { add: () => {} }, dataset: {} }
            ]
          };
        }
